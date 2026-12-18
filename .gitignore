@@ -4,3 +4,4 @@ node_modules/
 Thumbs.db
 state/
 .env
+.privacy-denylist.local

@@ -19,6 +19,8 @@
     "doctor": "node src/cli.js doctor",
     "sync": "node scripts/sync-upstream.mjs",
     "sync:bump": "node scripts/sync-upstream.mjs --bump",
+    "privacy": "node scripts/check-privacy.mjs --history",
+    "hooks": "node scripts/install-hooks.mjs",
     "test": "node --test test/taobao.test.mjs test/mcp.test.mjs"
   },
   "engines": {

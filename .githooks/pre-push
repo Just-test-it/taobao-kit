@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs before `git push`: block pushes that would leak personal data or break tests.
+set -e
+cd "$(dirname "$0")/.."
+node scripts/check-privacy.mjs --history
+node --test test/taobao.test.mjs test/mcp.test.mjs
