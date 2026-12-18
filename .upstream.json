@@ -1,0 +1,28 @@
+{
+  "repo": "jackwener/OpenCLI",
+  "branch": "main",
+  "commit": "f0a9f7d2a4d5f59d7b03d0571075e4d8eaf20fec",
+  "commitDate": "2026-12-16T12:05:05Z",
+  "commitMessage": "perf(cli): build adapter parsers only when Commander selects a site (#3044)",
+  "taobaoFiles": [
+    "add-cart.js",
+    "add-cart.test.js",
+    "auth.js",
+    "cart-action.js",
+    "cart-action.test.js",
+    "cart.js",
+    "commands.test.js",
+    "detail.js",
+    "page-state.js",
+    "product.js",
+    "product.test.js",
+    "reviews.js",
+    "search.js",
+    "sku.js"
+  ],
+  "npmVersion": "2.1.0",
+  "npmPublishedAt": "2026-12-09T17:47:00.326Z",
+  "npmBehindMain": true,
+  "packageSpec": "2.1.0",
+  "syncedAt": "2026-12-18T14:04:37.399Z"
+}

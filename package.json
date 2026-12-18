@@ -1,0 +1,32 @@
+{
+  "name": "taobao-kit",
+  "version": "0.1.0",
+  "description": "MCP + CLI for Taobao product search, built on OpenCLI's upstream Taobao adapter, with upstream sync tooling.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "taobao-kit": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "upstream",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "mcp": "node src/mcp.js",
+    "doctor": "node src/cli.js doctor",
+    "sync": "node scripts/sync-upstream.mjs",
+    "sync:bump": "node scripts/sync-upstream.mjs --bump",
+    "test": "node --test test/taobao.test.mjs test/mcp.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "dependencies": {
+    "@jackwener/opencli": "2.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

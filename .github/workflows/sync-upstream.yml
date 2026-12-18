@@ -1,0 +1,51 @@
+name: sync-upstream
+
+on:
+  schedule:
+    # 20:00 UTC = 04:00 Beijing (next day)
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Sync OpenCLI Taobao adapter + bump dependency
+        id: sync
+        run: node scripts/sync-upstream.mjs --bump
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Test
+        run: npm test
+
+      - name: Open PR when upstream changed
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore: sync OpenCLI taobao adapter upstream'
+          title: 'chore: sync OpenCLI taobao adapter upstream'
+          branch: chore/sync-upstream
+          delete-branch: true
+          body: |
+            Automated sync of OpenCLI's Taobao adapter.
+
+            - snapshot: `upstream/opencli/clis/taobao`
+            - record: `.upstream.json`
+            - `@jackwener/opencli` in `package.json` is bumped to the latest npm release when available.
