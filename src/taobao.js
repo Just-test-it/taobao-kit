@@ -22,7 +22,14 @@ function clampInt(value, min, max, name) {
  * Pure function: (command, params) -> argv for `opencli`.
  * Mirrors the argument definitions reported by `opencli taobao <cmd> --help -f json` (OpenCLI 2.1.0).
  */
-export function buildArgs(command, params = {}) {
+export function buildArgs(command, params = {}, options = {}) {
+  const args = buildCommandArgs(command, params);
+  // `--profile` is a global OpenCLI option and must come before the site command.
+  const profile = options.profile ? String(options.profile).trim() : '';
+  return profile ? ['--profile', profile, ...args] : args;
+}
+
+function buildCommandArgs(command, params = {}) {
   switch (command) {
     case 'search': {
       const query = String(params.query ?? '').trim();
@@ -73,6 +80,7 @@ export function buildArgs(command, params = {}) {
 export function createTaobaoClient({
   runner = runOpencliJson,
   minIntervalMs = Number(process.env.TAOBAO_KIT_MIN_INTERVAL_MS ?? 10000),
+  profile = process.env.TAOBAO_KIT_PROFILE || undefined,
   now = Date.now,
   sleepFn = sleep,
 } = {}) {
@@ -87,7 +95,7 @@ export function createTaobaoClient({
   }
 
   function call(command, params) {
-    const args = buildArgs(command, params);
+    const args = buildArgs(command, params, { profile });
     const run = queue.then(async () => {
       await throttle();
       return runner(args);

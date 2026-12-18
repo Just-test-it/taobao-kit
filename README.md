@@ -32,6 +32,27 @@ test/                 node:test 单测
 
 > OpenCLI 的淘宝命令依赖真实登录的 Chrome（通过本地浏览器桥），遇登录/安全验证时会在浏览器里停下等你处理。
 
+## 指定浏览器 / Chrome profile
+
+OpenCLI 的 Browser Bridge 是 Chromium 扩展，官方支持 Chrome / Chromium（Edge、Brave 等 Chromium 内核浏览器装同一个扩展通常也能连上，官方文档只写了 Chrome/Chromium）。
+
+当你同时开了多个 Chrome profile 或多个装了扩展的浏览器时，需要指定用哪一个：
+
+```powershell
+node src/cli.js profiles                 # 等同于 opencli profile list，看已连接/保存的 profile
+opencli profile rename <contextId> work  # 给 contextId 起个本地别名
+opencli profile use work                 # 设为默认 profile
+opencli --profile work taobao whoami     # 或单条命令指定
+```
+
+taobao-kit 的用法：
+
+- CLI：`node src/cli.js search "机械键盘" --profile work`
+- MCP / 环境变量：启动前设 `TAOBAO_KIT_PROFILE=work`（等价于给每条 opencli 调用加 `--profile work`）
+- 不指定且同时连接了多个 profile 时，OpenCLI 会直接报错：`Multiple Browser Bridge profiles are connected`
+
+窗口位置可用 `OPENCLI_WINDOW=foreground|background` 控制（adapter 默认后台窗口）；更高级的 `OPENCLI_CDP_ENDPOINT` 可以让 OpenCLI 走 CDP 连远程 Chrome。
+
 ## 快速开始
 
 ```powershell
@@ -100,6 +121,7 @@ Claude Desktop / 其他 MCP 客户端配置示例：
 | `TAOBAO_KIT_TIMEOUT_MS` | `180000` | 单次 opencli 调用超时 |
 | `TAOBAO_KIT_ALLOW_WRITE` | 关 | 设为 `1` 才在 MCP 中注册 `taobao_add_cart` |
 | `OPENCLI_BIN` | 自动 | 指定其它 opencli 入口（`.js` 会用 node 启动；否则当可执行文件） |
+| `TAOBAO_KIT_PROFILE` | — | 选择 Chrome profile（别名或 contextId），会给每条 opencli 命令前置 `--profile <name>` |
 
 ## 上游同步机制
 

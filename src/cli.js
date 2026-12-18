@@ -3,26 +3,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { createTaobaoClient } from './taobao.js';
-import { getOpencliVersion, resolveOpencli, ROOT } from './opencli.js';
+import { getOpencliVersion, resolveOpencli, runOpencliJson, ROOT } from './opencli.js';
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
 const HELP = `taobao-kit ${pkg.version} — Taobao CLI/MCP built on OpenCLI's upstream Taobao adapter
 
 Usage:
-  taobao-kit search <query> [--limit N] [--sort default|sale|price]
-  taobao-kit detail <item_id>
+  taobao-kit search <query> [--limit N] [--sort default|sale|price] [--profile <name>]
+  taobao-kit detail <item_id> [--profile <name>]
   taobao-kit sku <item_id>
   taobao-kit reviews <item_id> [--limit N]
-  taobao-kit cart [--limit N]
-  taobao-kit whoami
+  taobao-kit cart [--limit N] [--profile <name>]
+  taobao-kit whoami [--profile <name>]
   taobao-kit add-cart <item_id> [--spec "红色 XL"] [--dry-run] [--allow-write]
+  taobao-kit profiles        List connected OpenCLI Browser Bridge Chrome profiles
   taobao-kit doctor          Show engine, version and upstream sync status
   taobao-kit upstream        Print the last upstream sync record
   taobao-kit --help | --version
 
 Notes:
   - Commands drive the Chrome you are logged into via OpenCLI's Browser Bridge extension.
+  - --profile <name> (or env TAOBAO_KIT_PROFILE) picks which connected Chrome profile to use;
+    run \`taobao-kit profiles\` to see available ones.
   - Output is JSON on stdout. Errors go to stderr with a non-zero exit code.
   - add-cart requires --allow-write (or TAOBAO_KIT_ALLOW_WRITE=1) unless --dry-run.
   - Calls are spaced by TAOBAO_KIT_MIN_INTERVAL_MS (default 10000 ms).
@@ -51,6 +54,7 @@ async function doctor(client) {
     'taobao-commands': null,
     'allow-write': /^(1|true|yes)$/i.test(process.env.TAOBAO_KIT_ALLOW_WRITE ?? ''),
     'min-interval-ms': Number(process.env.TAOBAO_KIT_MIN_INTERVAL_MS ?? 10000),
+    profile: process.env.TAOBAO_KIT_PROFILE ?? null,
     upstream: readUpstream(),
   };
   try {
@@ -76,6 +80,7 @@ async function main() {
       spec: { type: 'string' },
       'dry-run': { type: 'boolean' },
       'allow-write': { type: 'boolean' },
+      profile: { type: 'string' },
       timeout: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
@@ -92,7 +97,7 @@ async function main() {
   }
 
   const [command, ...rest] = positionals;
-  const client = createTaobaoClient();
+  const client = createTaobaoClient({ profile: values.profile });
 
   switch (command) {
     case 'search':
@@ -137,6 +142,9 @@ async function main() {
       );
       break;
     }
+    case 'profiles':
+      output(await runOpencliJson(['profile', 'list']));
+      break;
     case 'doctor':
       output(await doctor(client));
       break;

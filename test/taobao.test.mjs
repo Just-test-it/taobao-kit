@@ -116,3 +116,34 @@ test('parseJsonOutput tolerates warnings and ANSI colors', () => {
   assert.deepEqual(parseJsonOutput('\u001b[32m{"ok":true}\u001b[0m'), { ok: true });
   assert.throws(() => parseJsonOutput('   '), /empty output/);
 });
+
+test('buildArgs: --profile is prepended before the site command', () => {
+  assert.deepEqual(buildArgs('search', { query: '键盘' }, { profile: 'work' }), [
+    '--profile',
+    'work',
+    'taobao',
+    'search',
+    '键盘',
+    '--limit',
+    '10',
+    '--sort',
+    'default',
+    '-f',
+    'json',
+  ]);
+  assert.deepEqual(buildArgs('whoami', {}, { profile: '   ' }), ['taobao', 'whoami', '-f', 'json']);
+});
+
+test('client passes the profile option to runner', async () => {
+  const seen = [];
+  const client = createTaobaoClient({
+    profile: 'work',
+    minIntervalMs: 0,
+    runner: async (args) => {
+      seen.push(args);
+      return {};
+    },
+  });
+  await client.whoami();
+  assert.deepEqual(seen[0], ['--profile', 'work', 'taobao', 'whoami', '-f', 'json']);
+});
