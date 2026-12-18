@@ -1,8 +1,8 @@
 name: sync-upstream
 
 on:
+  # 20:00 UTC = 04:00 Beijing (next day)
   schedule:
-    # 20:00 UTC = 04:00 Beijing (next day)
     - cron: '0 20 * * *'
   workflow_dispatch:
 
