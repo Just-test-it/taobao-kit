@@ -152,6 +152,12 @@ Claude Desktop / 其他 MCP 客户端配置示例：
 - chengkit-taobao 的额外能力（动态筛选、商品卡片、购物车优惠预览、已读缓存）没有搬进来；需要的话在 `src/extras/` 用本仓库自身的 MIT 代码重新实现，而不是 import 它。
 - 本仓库的定位是"贴上游 + 薄壳"，本质更新交给 OpenCLI。
 
+## 隐私与脱敏
+
+- 仓库里不含任何淘宝登录凭据。淘宝登录态只在 Edge 自己的 profile（`…\Edge\User Data\Default\Network\Cookies`）里，OpenCLI 每次命令通过扩展现取现用，不复制、不落盘；本仓库也不保存 whoami/搜索结果。
+- `npm run privacy`：扫描所有被跟踪文件 + 完整 git 历史，命中淘宝 cookie 赋值（如 `tracknick=<值>`）、whoami 风格的 `user_id`/`nickname` 字段，或 `.privacy-denylist.local` 里的本机词表（该文件被 gitignore，仅本机存在）就退出码 1。
+- `npm run hooks`：把 `core.hooksPath` 指向 `.githooks`，`git push` 前自动跑隐私扫描 + 单测；CI（`.github/workflows/ci.yml`）在 push/PR 时同样跑这两项。
+
 ## 声明
 
 - 仅供个人学习/自用；自动化操作淘宝可能触发平台风控，账号风险自负。
