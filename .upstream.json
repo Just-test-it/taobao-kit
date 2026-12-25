@@ -1,9 +1,9 @@
 {
   "repo": "jackwener/OpenCLI",
   "branch": "main",
-  "commit": "f0a9f7d2a4d5f59d7b03d0571075e4d8eaf20fec",
-  "commitDate": "2026-12-16T12:05:05Z",
-  "commitMessage": "perf(cli): build adapter parsers only when Commander selects a site (#3044)",
+  "commit": "58cef043024beae4396624d38f22d8dc098c64e1",
+  "commitDate": "2026-12-23T12:17:27Z",
+  "commitMessage": "docs(seo): add internal links across guides and exclude internal specs from sitemap (#3092)",
   "taobaoFiles": [
     "add-cart.js",
     "add-cart.test.js",
@@ -20,9 +20,9 @@
     "search.js",
     "sku.js"
   ],
-  "npmVersion": "2.1.0",
-  "npmPublishedAt": "2026-12-09T17:47:00.326Z",
+  "npmVersion": "2.2.0",
+  "npmPublishedAt": "2026-12-22T18:12:30.484Z",
   "npmBehindMain": true,
-  "packageSpec": "2.1.0",
-  "syncedAt": "2026-12-18T14:04:37.399Z"
+  "packageSpec": "2.2.0",
+  "syncedAt": "2026-12-25T23:36:35.447Z"
 }

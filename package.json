@@ -27,7 +27,7 @@
     "node": ">=20.18.1"
   },
   "dependencies": {
-    "@jackwener/opencli": "2.1.0",
+    "@jackwener/opencli": "2.2.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
   }
